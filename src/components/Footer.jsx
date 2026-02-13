@@ -101,8 +101,7 @@ const Footer = () => {
               {/* Mensaje de Marca y Copyright */}
               <div className="pt-12 border-t border-gray-200 mt-auto">
                 <p className="text-gray-500 text-lg leading-relaxed mb-8">
-                  Nos dedicamos a curar una colección exclusiva de neceseres y
-                  accesorios. Cada pieza es seleccionada pensando en la
+                 Nos dedicamos a la fabricación propia de neceseres de alta gama. Cada pieza es seleccionada pensando en la
                   funcionalidad moderna y la elegancia atemporal. Stock limitado
                   por temporadas.
                 </p>

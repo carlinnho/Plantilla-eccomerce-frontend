@@ -83,24 +83,25 @@ const About = () => {
 
         <div className="prose prose-lg mx-auto text-gray-600 font-light leading-relaxed text-justify md:text-center">
           <p className="mb-8">
-            Fundada en 2002 en el corazón de Lima,{" "}
-            <span className="font-medium text-black">Empty Corporation</span>{" "}
+            Fundada en el corazón de Lima,{" "}
+            <span className="font-medium text-black">Empty</span>{" "}
             nació de una obsesión por la simplicidad funcional. Nos dimos cuenta
-            de que los accesorios de viaje a menudo sacrificaban la estética por
-            la utilidad, o viceversa.
+            de que los accesorios tradicionales a menudo te obligaban a elegir
+            entre una estética elegante y una verdadera utilidad práctica.
           </p>
           <p className="mb-8">
             Nuestra misión es crear piezas que vivan en la intersección del
-            diseño arquitectónico y la practicidad diaria. Cada neceser, bolso y
-            estuche es el resultado de un meticuloso proceso de selección de
-            materiales premium —desde cueros veganos de alta resistencia hasta
-            herrajes de precisión— ensamblados por artesanos expertos en Perú.
+            diseño minimalista y la practicidad diaria. Cada neceser es el
+            resultado de un meticuloso proceso de selección de materiales premium,
+            garantizando una calidad excepcional en cada detalle y un ensamblaje
+            impecable por artesanos expertos en Perú.
           </p>
           <p>
             Creemos que lo que llevas contigo define tu jornada. Por eso,
-            diseñamos para el viajero moderno, el profesional urbano y el esteta
-            que valora el orden tanto como la belleza. Empty Corp no es solo una
-            marca; es un compromiso con la excelencia duradera.
+            diseñamos pensando en personas que valoran el orden y la elegancia
+            sin complicaciones; ya sea para organizar tus esenciales del día a día,
+            acompañarte en tus viajes o destacar en tu entorno profesional.
+            Empty Corp no es solo una marca; es un compromiso con la excelencia duradera.
           </p>
         </div>
 

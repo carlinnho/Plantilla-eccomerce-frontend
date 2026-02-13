@@ -10,10 +10,10 @@ const faqs = [
     question: "¿Cómo realizo una compra en Empty Corp?",
     answer: "Para brindarte una atención exclusiva y personalizada, todo nuestro proceso de compra se realiza a través de nuestro canal de WhatsApp. Al hacer clic en 'Comprar con un Asesor' en cualquiera de nuestros productos, serás redirigido a nuestro chat oficial donde te guiaremos paso a paso para concretar tu pedido, confirmar stock y coordinar el envío."
   },
-  {
+{
     category: "Envíos y Entregas",
     question: "¿Cuánto tarda el envío y qué agencia utilizan?",
-    answer: "Todos nuestros envíos a nivel nacional se realizan a través del courier Shalom. Una vez confirmado tu pago, el tiempo estimado de entrega es de 3 a 4 días hábiles, dependiendo de tu ubicación. Te proporcionaremos un número de seguimiento por WhatsApp para que puedas monitorear el estado de tu pedido en todo momento."
+    answer: "Para envíos a provincias de todo el Perú, trabajamos con la agencia Shalom con un tiempo de entrega estimado de 2 a 3 días hábiles tras la confirmación de tu pago. Para entregas dentro de los distritos de Lima Metropolitana, el plazo es de 1 a 2 días hábiles. Siempre te proporcionaremos tu información de seguimiento, pero si necesitas más detalles o consultar coberturas específicas, consúltanos directamente a través de nuestro WhatsApp."
   },
   {
     category: "Cambios y Devoluciones",
