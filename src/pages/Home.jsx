@@ -3,15 +3,15 @@ import Hero from "../components/Hero";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom"; // <--- IMPORTANTE: Importamos Link
 // --- SOLUCIÓN: UNA SOLA LÍNEA DE IMPORTACIÓN PARA TODOS LOS ICONOS ---
-import { 
-  ChevronLeft, 
-  ChevronRight, 
-  Truck, 
-  ShieldCheck, 
-  CreditCard, 
-  Star, 
-  Quote, 
-  CheckCircle 
+import {
+  ChevronLeft,
+  ChevronRight,
+  Truck,
+  ShieldCheck,
+  CreditCard,
+  Star,
+  Quote,
+  CheckCircle,
 } from "lucide-react";
 
 // --- DATOS DE EJEMPLO (PRODUCTOS) ---
@@ -49,43 +49,43 @@ const reviews = [
     name: "Carlos M.",
     role: "Cliente Verificado",
     text: "La calidad del cuero es impresionante. Lo uso para mis viajes de negocios y entra todo perfectamente. Superó mis expectativas.",
-    rating: 5
+    rating: 5,
   },
   {
     id: 2,
     name: "Andrea R.",
     role: "Cliente Verificado",
     text: "Compré el modelo Black Hex para mi esposo y le encantó. El acabado mate y los cierres se sienten muy premium.",
-    rating: 5
+    rating: 5,
   },
   {
     id: 3,
     name: "Luis P.",
     role: "Cliente Verificado",
     text: "El envío a Arequipa fue rapidísimo. El neceser tiene el tamaño ideal para llevar en la maleta de mano sin ocupar mucho espacio.",
-    rating: 5
+    rating: 5,
   },
   {
     id: 4,
     name: "Sofía T.",
     role: "Cliente Verificado",
     text: "Me encanta el diseño minimalista. Es difícil encontrar accesorios de hombre que sean funcionales y a la vez se vean tan elegantes.",
-    rating: 5
+    rating: 5,
   },
   {
     id: 5,
     name: "Jorge L.",
     role: "Cliente Verificado",
     text: "Excelente atención al cliente. Tuve una duda con el tamaño y me ayudaron al instante. El producto es tal cual las fotos.",
-    rating: 5
+    rating: 5,
   },
   {
     id: 6,
     name: "Miguel A.",
     role: "Cliente Verificado",
     text: "Vale cada sol. Se nota la durabilidad en las costuras. Definitivamente volveré a comprar para regalar en Navidad.",
-    rating: 5
-  }
+    rating: 5,
+  },
 ];
 
 // --- COMPONENTE PRODUCT CARD MEJORADO ---
@@ -183,12 +183,18 @@ const ReviewCarousel = ({ reviews }) => {
   return (
     <div className="relative">
       <div className="absolute top-1/2 -translate-y-1/2 left-0 z-10 -ml-4 md:-ml-8">
-        <button onClick={prevReview} className="bg-white border border-gray-200 p-3 rounded-full hover:bg-black hover:text-white transition-colors shadow-sm">
+        <button
+          onClick={prevReview}
+          className="bg-white border border-gray-200 p-3 rounded-full hover:bg-black hover:text-white transition-colors shadow-sm"
+        >
           <ChevronLeft size={20} />
         </button>
       </div>
       <div className="absolute top-1/2 -translate-y-1/2 right-0 z-10 -mr-4 md:-mr-8">
-        <button onClick={nextReview} className="bg-white border border-gray-200 p-3 rounded-full hover:bg-black hover:text-white transition-colors shadow-sm">
+        <button
+          onClick={nextReview}
+          className="bg-white border border-gray-200 p-3 rounded-full hover:bg-black hover:text-white transition-colors shadow-sm"
+        >
           <ChevronRight size={20} />
         </button>
       </div>
@@ -199,7 +205,7 @@ const ReviewCarousel = ({ reviews }) => {
         {[0, 1, 2].map((offset) => {
           const reviewIndex = (currentIndex + offset) % reviews.length;
           const review = reviews[reviewIndex];
-          
+
           // Truco CSS: Ocultamos los items 2 y 3 en móviles usando 'hidden md:flex'
           // Solo el primer item (offset 0) se muestra siempre
           const visibilityClass = offset === 0 ? "flex" : "hidden md:flex";
@@ -213,10 +219,15 @@ const ReviewCarousel = ({ reviews }) => {
               transition={{ duration: 0.4, delay: offset * 0.1 }}
               className={`bg-gray-50 p-8 md:p-10 relative flex-col h-full border border-gray-100 ${visibilityClass}`}
             >
-              <Quote size={40} className="text-gray-200 absolute top-6 right-6" />
-              
+              <Quote
+                size={40}
+                className="text-gray-200 absolute top-6 right-6"
+              />
+
               <div className="flex text-yellow-500 mb-6">
-                {[...Array(review.rating)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
+                {[...Array(review.rating)].map((_, i) => (
+                  <Star key={i} size={14} fill="currentColor" />
+                ))}
               </div>
 
               <p className="text-gray-700 text-base leading-relaxed mb-8 flex-grow italic">
@@ -224,10 +235,14 @@ const ReviewCarousel = ({ reviews }) => {
               </p>
 
               <div className="mt-auto border-t border-gray-200 pt-4">
-                <h4 className="font-bold text-sm uppercase tracking-wider text-black">{review.name}</h4>
+                <h4 className="font-bold text-sm uppercase tracking-wider text-black">
+                  {review.name}
+                </h4>
                 <div className="flex items-center gap-1 mt-1 text-green-700">
                   <CheckCircle size={12} />
-                  <span className="text-[10px] uppercase font-bold tracking-widest">{review.role}</span>
+                  <span className="text-[10px] uppercase font-bold tracking-widest">
+                    {review.role}
+                  </span>
                 </div>
               </div>
             </motion.div>
@@ -325,12 +340,14 @@ const Home = () => {
       </section>
 
       {/* --- SECCIÓN 4: CARRUSEL DE PRODUCTOS --- */}
+      {/* --- SECCIÓN 4: CARRUSEL DE PRODUCTOS (DISEÑO ORIGINAL RESTAURADO) --- */}
       <section className="py-24 px-4 md:px-12 bg-white text-center">
         <h2 className="text-2xl md:text-3xl font-light mb-12 uppercase tracking-[0.15em]">
           Primavera-Verano 2026
         </h2>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 max-w-[1400px] mx-auto mb-16">
+          {/* Usamos el array 'products' estático original para mantener el diseño perfecto */}
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
@@ -344,6 +361,7 @@ const Home = () => {
         >
           <Link
             to="/catalogo"
+            state={{ categoryName: "Colección 2026" }}
             className="border border-black px-10 py-3 text-xs md:text-sm tracking-[0.2em] uppercase hover:bg-black hover:text-white transition-all duration-300"
           >
             Descubrir más
@@ -354,7 +372,9 @@ const Home = () => {
       {/* --- SECCIÓN 5: ELEGIDO POR PROFESIONALES (Futbolistas) --- */}
       <section className="py-24 bg-gray-50 px-4 md:px-12">
         <div className="text-center mb-16">
-          <span className="text-xs text-gray-500 tracking-[0.3em] uppercase block mb-3">Performance & Estilo</span>
+          <span className="text-xs text-gray-500 tracking-[0.3em] uppercase block mb-3">
+            Performance & Estilo
+          </span>
           <h2 className="text-2xl md:text-4xl font-light uppercase tracking-wide">
             Elegido por Profesionales
           </h2>
@@ -362,52 +382,58 @@ const Home = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1400px] mx-auto">
           {/* FOTO 1 */}
-          <motion.div 
-             whileHover={{ y: -10 }}
-             transition={{ duration: 0.4 }}
-             className="relative group overflow-hidden aspect-[3/4] bg-gray-200"
+          <motion.div
+            whileHover={{ y: -10 }}
+            transition={{ duration: 0.4 }}
+            className="relative group overflow-hidden aspect-[3/4] bg-gray-200"
           >
-            <img 
-              src="/jugador1.webp" 
-              alt="Futbolista usando Empty Corp" 
+            <img
+              src="/jugador1.webp"
+              alt="Futbolista usando Empty Corp"
               className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
             />
             <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-              <p className="text-xs tracking-widest uppercase mb-1 opacity-80">Club Alianza Lima</p>
+              <p className="text-xs tracking-widest uppercase mb-1 opacity-80">
+                Club Alianza Lima
+              </p>
               <h3 className="text-lg font-bold">Mauricio Arrasco</h3>
             </div>
           </motion.div>
 
           {/* FOTO 2 */}
-          <motion.div 
-             whileHover={{ y: -10 }}
-             transition={{ duration: 0.4 }}
-             className="relative group overflow-hidden aspect-[3/4] bg-gray-200"
+          <motion.div
+            whileHover={{ y: -10 }}
+            transition={{ duration: 0.4 }}
+            className="relative group overflow-hidden aspect-[3/4] bg-gray-200"
           >
-            <img 
-              src="/jugador2.webp" 
-              alt="Futbolista usando Empty Corp" 
+            <img
+              src="/jugador2.webp"
+              alt="Futbolista usando Empty Corp"
               className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
             />
             <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-              <p className="text-xs tracking-widest uppercase mb-1 opacity-80">Club Universitario</p>
+              <p className="text-xs tracking-widest uppercase mb-1 opacity-80">
+                Club Universitario
+              </p>
               <h3 className="text-lg font-bold">Alex Valera</h3>
             </div>
           </motion.div>
 
           {/* FOTO 3 */}
-          <motion.div 
-             whileHover={{ y: -10 }}
-             transition={{ duration: 0.4 }}
-             className="relative group overflow-hidden aspect-[3/4] bg-gray-200"
+          <motion.div
+            whileHover={{ y: -10 }}
+            transition={{ duration: 0.4 }}
+            className="relative group overflow-hidden aspect-[3/4] bg-gray-200"
           >
-            <img 
-              src="/jugador3.webp" 
-              alt="Futbolista usando Empty Corp" 
+            <img
+              src="/jugador3.webp"
+              alt="Futbolista usando Empty Corp"
               className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
             />
             <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-              <p className="text-xs tracking-widest uppercase mb-1 opacity-80">Club Atlético Central Córdoba</p>
+              <p className="text-xs tracking-widest uppercase mb-1 opacity-80">
+                Club Atlético Central Córdoba
+              </p>
               <h3 className="text-lg font-bold">Ezequiel Naya</h3>
             </div>
           </motion.div>
@@ -417,7 +443,6 @@ const Home = () => {
       {/* --- SECCIÓN 6: ICONOS DE CONFIANZA --- */}
       <section className="py-20 border-t border-gray-100 bg-white">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center divide-y md:divide-y-0 md:divide-x divide-gray-100">
-          
           <div className="flex flex-col items-center py-8 md:py-0 px-4">
             <Truck size={40} strokeWidth={1} className="text-black mb-6" />
             <h3 className="text-lg font-medium uppercase tracking-widest mb-3 text-black">
@@ -429,7 +454,11 @@ const Home = () => {
           </div>
 
           <div className="flex flex-col items-center py-8 md:py-0 px-4">
-            <ShieldCheck size={40} strokeWidth={1} className="text-black mb-6" />
+            <ShieldCheck
+              size={40}
+              strokeWidth={1}
+              className="text-black mb-6"
+            />
             <h3 className="text-lg font-medium uppercase tracking-widest mb-3 text-black">
               Garantía de Calidad
             </h3>
@@ -469,7 +498,7 @@ const Home = () => {
 
         {/* Texto Central Minimalista (Opcional - Idea 5) */}
         <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2 }}
@@ -489,9 +518,13 @@ const Home = () => {
             </h2>
             <div className="flex justify-center items-center gap-2">
               <div className="flex text-yellow-500">
-                {[...Array(5)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={16} fill="currentColor" />
+                ))}
               </div>
-              <span className="text-sm text-gray-500 font-medium">4.9/5 Promedio de valoraciones</span>
+              <span className="text-sm text-gray-500 font-medium">
+                4.9/5 Promedio de valoraciones
+              </span>
             </div>
           </div>
           <ReviewCarousel reviews={reviews} />

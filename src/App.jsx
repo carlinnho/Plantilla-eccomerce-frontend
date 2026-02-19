@@ -11,6 +11,7 @@ import About from './pages/About';
 import FAQ from './pages/FAQ';
 import Auth from './pages/Auth';
 import Admin from './pages/Admin';
+import Professionals from './pages/Professionals';
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
             <Route path="/preguntas-frecuentes" element={<FAQ />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/administrativa" element={<Admin />} />
+            <Route path="/profesionales" element={<Professionals />} />
           </Routes>
         </main>
 
