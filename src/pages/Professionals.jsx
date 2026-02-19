@@ -121,12 +121,59 @@ const ProfessionalSection = ({ data, index }) => {
         </div>
 
         {/* Galería de Prueba (Proof Gallery) */}
+        {/* Galería de Prueba (Proof Gallery) & Video */}
         <div className="mt-20">
           <h3 className="text-center text-xs font-bold text-gray-400 uppercase tracking-[0.2em] mb-10">
             Evidencia Real (Sin Filtros, Sin IA)
           </h3>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* ===== VISTA MÓVIL: CARRUSEL (VIDEO PRIMERO + FOTOS) ===== */}
+          <div className="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-4 pb-6 scrollbar-hide -mx-4 px-4">
+            
+            {/* 1. Video (Aparece primero si existe) */}
+            {data.videoUrl && (
+              <div className="min-w-[85%] snap-center relative aspect-[4/5] bg-black overflow-hidden flex-shrink-0">
+                <video
+                  className="w-full h-full object-cover opacity-90"
+                  muted
+                  loop
+                  playsInline
+                  autoPlay 
+                >
+                  <source src={data.videoUrl} type="video/mp4" />
+                </video>
+                {/* Icono flotante para indicar que es video */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30">
+                    <Play size={20} className="text-white ml-1" fill="currentColor" />
+                  </div>
+                </div>
+                <div className="absolute bottom-4 left-4">
+                  <p className="text-white text-[10px] font-bold uppercase tracking-widest drop-shadow-md">
+                    Video Original
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* 2. Imágenes BTS a continuación */}
+            {data.btsImages.map((img, idx) => (
+              <div
+                key={idx}
+                className="min-w-[85%] snap-center relative aspect-[4/5] bg-gray-100 overflow-hidden flex-shrink-0"
+              >
+                <img 
+                  src={img} 
+                  alt={`${data.name} Detrás de cámaras ${idx + 1}`} 
+                  className="w-full h-full object-cover"
+                  onError={(e) => (e.target.src = "/placeholder.webp")}
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* ===== VISTA ESCRITORIO: GRID DE FOTOS ===== */}
+          <div className="hidden md:grid grid-cols-3 gap-4">
             {data.btsImages.map((img, idx) => (
               <motion.div
                 key={idx}
@@ -147,27 +194,26 @@ const ProfessionalSection = ({ data, index }) => {
           </div>
         </div>
 
-        {/* Video Auténtico (Solo si existe) */}
+        {/* ===== VISTA ESCRITORIO: VIDEO SEPARADO (Solo si existe) ===== */}
         {data.videoUrl && (
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="mt-12 relative aspect-video md:aspect-[21/9] bg-black overflow-hidden group cursor-pointer"
+            // ✅ Se oculta en móvil porque ya está dentro del carrusel superior
+            className="hidden md:block mt-12 relative aspect-[21/9] bg-black overflow-hidden group cursor-pointer"
           >
             <video
               className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500"
               muted
               loop
               playsInline
-              // En un caso real, puedes poner controles o manejar el Play con un estado
               autoPlay 
             >
               <source src={data.videoUrl} type="video/mp4" />
             </video>
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-               {/* Icono de Play sutil para indicar que es un video real */}
                <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30">
                  <Play size={24} className="text-white ml-1" fill="currentColor" />
                </div>
